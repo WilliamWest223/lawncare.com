@@ -1,16 +1,22 @@
-# Lewis Lawn Care 🌿
+# Lewis Lawn Care
 
-Full-stack marketing + booking website for Lewis Lawn Care, built with **Next.js 15** (App Router).
+Full-stack marketing and booking website for Lewis Lawn Care, built with
+Next.js 15 (App Router).
 
 ## Features
 
-- **Landing page** — animated hero, service cards, four-step process, testimonials, marquee, CTA bands
-- **Instant quote calculator** — lawn size slider + service/frequency picker with live pricing, saved to the backend
-- **Online booking** — date picker with live time-slot availability (double-bookings are rejected server-side)
-- **Before/after slider** — draggable comparison on the gallery page
-- **Contact form** — messages stored and surfaced in the admin dashboard
-- **Admin dashboard** (`/admin`) — password-protected view of quotes, bookings, and messages with KPI cards, quoted-pipeline total, and per-lead status tracking
-- Custom design system: Fraunces + Karla, grain texture, scroll-reveal animations, fully responsive
+- Landing page with an animated hero, service cards, a four-step process,
+  testimonials, a marquee, and CTA bands
+- Instant quote calculator: a lawn size slider plus a service and frequency
+  picker with live pricing. Quotes are saved to the backend.
+- Online booking with a date picker and live time-slot availability. The server
+  rejects double bookings.
+- Before/after slider on the gallery page that you can drag to compare
+- Contact form. Messages are stored and show up in the admin dashboard.
+- Admin dashboard (`/admin`), password protected, with quotes, bookings, and
+  messages, KPI cards, a quoted-pipeline total, and status tracking for each lead
+- Custom design system: Fraunces + Karla, a grain texture, scroll-reveal
+  animations, and a fully responsive layout
 
 ## Getting started
 
@@ -29,8 +35,9 @@ If it is unset, the admin area refuses every login.
 
 ## Data storage
 
-Leads are stored as JSON under `data/` (git-ignored). No database setup needed.
-Swap `lib/db.js` for Postgres/Supabase later without touching the routes' callers.
+Leads are stored as JSON under `data/` (git-ignored), so there's no database to
+set up. You can swap `lib/db.js` for Postgres/Supabase later without touching
+the code that calls it from the routes.
 
 ## Pushing to GitHub
 
@@ -42,7 +49,8 @@ git push -u origin main
 ## Deploying
 
 Works out of the box on any Node host (`npm run build && npm start`).
-On serverless hosts (Vercel), the JSON file store is ephemeral — connect a database for production.
+On serverless hosts (Vercel), the JSON file store doesn't persist, so connect a
+database for production.
 
 ## Replacing placeholder art
 

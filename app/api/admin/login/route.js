@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { checkPassword, sessionToken } from "@/lib/auth";
+import { checkPassword, sessionToken, verifyToken, SESSION_MAX_AGE_SECONDS } from "@/lib/auth";
 
 export async function GET(request) {
-  const authed = request.cookies.get("llc_admin")?.value === sessionToken();
+  const authed = verifyToken(request.cookies.get("llc_admin")?.value);
   return NextResponse.json({ authed });
 }
 
@@ -15,8 +15,9 @@ export async function POST(request) {
   res.cookies.set("llc_admin", sessionToken(), {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 8,
+    maxAge: SESSION_MAX_AGE_SECONDS,
   });
   return res;
 }

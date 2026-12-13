@@ -44,7 +44,7 @@ export default function BookingForm() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      setMsg({ ok: true, text: `Booked! See you ${form.date} at ${form.timeSlot}. Confirmation sent to ${form.email}.` });
+      setMsg({ ok: true, text: `Booked! See you ${form.date} at ${form.timeSlot}. We will follow up at ${form.email} to confirm.` });
       setForm({ name: "", email: "", phone: "", address: "", service: "Free assessment", date: "", timeSlot: "", notes: "" });
       setTaken([]);
     } catch (err) {

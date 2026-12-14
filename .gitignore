@@ -15,3 +15,8 @@ data/
 # misc
 .DS_Store
 *.log
+
+# project-scaffold
+CLAUDE.local.md
+.claude/settings.local.json
+.hnic/

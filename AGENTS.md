@@ -7,7 +7,7 @@ Full-stack marketing + booking website for Lewis Lawn Care (Next.js 15 App Route
 - Dev: `npm run dev`
 - Build: `npm run build`
 - Start: `npm run start`
-- No tests. `npm run lint` is not usable: no ESLint config exists, so `next lint` opens an interactive setup prompt. Use `npm run build` as the check.
+- No tests. Checks: `npm run lint` (ESLint 9 flat config in `eslint.config.mjs`, Next core-web-vitals rules; 0 errors expected) and `npm run build`.
 - Done means `npm run build` passes.
 
 ## Conventions the code can't show

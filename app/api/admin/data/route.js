@@ -25,7 +25,7 @@ export async function GET(request) {
 
 export async function PATCH(request) {
   if (!isAuthed(request)) return unauthorized();
-  const { collection, id, status } = await request.json().catch(() => ({}));
+  const { collection, id, status } = (await request.json().catch(() => null)) || {};
   if (!Object.hasOwn(ALLOWED_STATUS, collection) || typeof id !== "string" ||
       !ALLOWED_STATUS[collection].includes(status)) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });

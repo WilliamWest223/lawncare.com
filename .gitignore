@@ -10,7 +10,7 @@ out/
 .env.local
 
 # runtime data (leads, bookings, quotes)
-data/
+/data/
 
 # misc
 .DS_Store
